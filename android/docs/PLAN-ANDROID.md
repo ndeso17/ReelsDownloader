@@ -49,10 +49,10 @@ menulis dokumen rencana.
 | A3 | Domain pure-Kotlin | `UrlValidator`, `PlatformDetector`, `ErrorMapper` (port dari `validator.py` + `errors.py`) | JUnit, port kasus `tests/test_validator.py` + `tests/test_errors.py` | A1 |
 | A4 | Engine wrapper | `YtDlpEngine` → `Flow<DownloadEvent>`, parsing progress, format selection video/audio + resolusi | Test dengan fake engine, manual test real | A0, A3 |
 | A5 | Worker + scheduler | `DownloadWorker`, foreground service, notifikasi, batas concurrency 2, cancel | Instrumented test / manual | A4 |
-| A6 | Persistensi | Room: `download_job`, `download_history`; DAO + Flow | Room test | A1 |
+| A6 | Persistensi | Room `download_jobs`; URL sumber dan status tersimpan untuk hasil berhasil maupun gagal; DAO + Flow | Room test | A1 |
 | A7 | Simpan galeri | `MediaStoreWriter` (Movies/Music), daftarkan ke MediaStore, akses scoped storage | Manual di API 29/33/35 | A5 |
 | A8 | UI Home + DownloadSheet | Tempel URL, deteksi platform, pilih tipe/kualitas, tombol Unduh | Compose UI test | A3, A5 |
-| A9 | UI Riwayat + Detail Job | List, progres, cancel, retry, share, play, delete | Compose UI test | A6, A7 |
+| A9 | UI Riwayat + Detail Job | List/kisi, progres, cancel, retry, share, play, delete; **Copy Link** memakai URL sumber dan tersedia untuk status berhasil/gagal; feedback snackbar | Unit/UI test | A6, A7 |
 | A10 | Settings | Kualitas default, tipe default, batas ukuran, "Update Engine", tema | Compose UI test | A4 |
 | A11 | Share sheet + deep link | `ACTION_SEND` intent-filter, clipboard auto-read (Android 13+ prompt) | Manual | A8 |
 | A12 | i18n | Semua string masuk `values/strings.xml` (en), `values-id/strings.xml`, `generateLocaleConfig`, `crowdin.yml`, audit tanpa string hard-code. Sumber siap: `android/docs/i18n/strings-en.xml` + `android/docs/i18n/strings-id.xml` | Lint `MissingTranslation`/`HardcodedText` = 0, screenshot locale id | A8-A11 |
@@ -96,9 +96,9 @@ Urutan eksekusi: **A0 → A1 → A2 ∥ A3 → A4 → A5 ∥ A6 → A7 → A8 �
 | FR-107 | A5 | Manual 5 job simultan |
 | FR-108 | A5, A9 | UI test progres & cancel |
 | FR-109 | A7 | Manual MediaStore |
-| FR-110 | A6 | Room test |
+| FR-110 | A6 | Room test: entri berhasil dan gagal mempertahankan URL sumber |
 | FR-111 | A5 | Manual notifikasi |
-| FR-112 | A9 | UI test |
+| FR-112 | A9 | Test Copy Link memakai URL sumber pada status berhasil dan gagal; aksi file hanya bila file ada |
 | FR-113 | A13 | Manual gagal/batal |
 | FR-114 | A4, A10 | Unit + manual |
 | FR-115 | A3 | Unit `ErrorMapperTest` (teks sama persis dengan bot) |

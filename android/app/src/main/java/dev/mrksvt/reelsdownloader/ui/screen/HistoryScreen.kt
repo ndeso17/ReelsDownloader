@@ -1,5 +1,8 @@
 package dev.mrksvt.reelsdownloader.ui.screen
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.text.format.Formatter
@@ -127,6 +130,10 @@ fun HistoryScreen(
             onDismiss = { viewModel.select(null) },
             onOpen = { openJob(context, job) },
             onShare = { shareJob(context, job) },
+            onCopyLink = {
+                copySourceLink(context, sourceLinkForCopy(job))
+                viewModel.linkCopied()
+            },
             onForget = { viewModel.forget(job) },
             onDeleteWithFile = { viewModel.askDeleteWithFile(job) },
             onDeleteFileOnly = { viewModel.deleteFileOnly(job) },
@@ -694,6 +701,7 @@ private fun JobActionsSheet(
     onDismiss: () -> Unit,
     onOpen: () -> Unit,
     onShare: () -> Unit,
+    onCopyLink: () -> Unit,
     onForget: () -> Unit,
     onDeleteWithFile: () -> Unit,
     onDeleteFileOnly: () -> Unit,
@@ -728,6 +736,11 @@ private fun JobActionsSheet(
                 SheetAction(AppIcons.PlayArrow, stringResource(R.string.history_play), onOpen)
                 SheetAction(AppIcons.Share, stringResource(R.string.history_share), onShare)
             }
+            SheetAction(
+                AppIcons.ContentCopy,
+                stringResource(R.string.history_copy_link),
+                onCopyLink,
+            )
             if (retryable) {
                 SheetAction(AppIcons.Refresh, stringResource(R.string.job_retry), onRetry)
             }
@@ -798,6 +811,13 @@ private fun SheetAction(
             },
         )
     }
+}
+
+internal fun sourceLinkForCopy(job: DownloadJobEntity): String = job.url
+
+internal fun copySourceLink(context: Context, sourceUrl: String) {
+    val clipboard = context.getSystemService(ClipboardManager::class.java)
+    clipboard.setPrimaryClip(ClipData.newPlainText("source_url", sourceUrl))
 }
 
 private fun openJob(context: android.content.Context, job: DownloadJobEntity) {

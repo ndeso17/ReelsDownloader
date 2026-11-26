@@ -125,3 +125,9 @@ android/keystore/keystore.properties
 
 ## Android wrapper jar (dibutuhkan, jangan diabaikan)
 !android/gradle/wrapper/gradle-wrapper.jar
+## GitHub Actions workflow (produk; .github lain tetap lokal)
+!.github/
+.github/*
+!.github/workflows/
+.github/workflows/*
+!.github/workflows/android.yml

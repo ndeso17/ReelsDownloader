@@ -87,8 +87,10 @@ User di Instagram/TikTok app → Share → "Reels Downloader"
 ### Alur 3 - riwayat
 
 ```text
-Tab "Riwayat" → daftar judul + thumbnail + platform + ukuran
-  → tap: putar, bagikan file, buka folder, hapus
+Tab "Riwayat" → daftar unduhan berhasil dan gagal
+  → semua entri: salin tautan sumber
+  → entri berhasil: putar, bagikan file, buka folder, hapus
+  → entri gagal: lihat error, coba lagi, hapus
 ```
 
 ### Alur 4 - URL ditolak
@@ -112,9 +114,9 @@ Host tidak didukung → Snackbar "❌ Link tidak didukung (hanya Instagram/Faceb
 | FR-107 | Antrean maksimal N job bersamaan (default 2); job berlebih menunggu di status `Queued` | Must |
 | FR-108 | Progress per-job (persen, kecepatan, ETA) dan tombol Cancel | Must |
 | FR-109 | Simpan hasil ke folder `Movies/ReelsDownloader/` (video) dan `Music/ReelsDownloader/` (audio) via MediaStore; daftarkan ke galeri | Must |
-| FR-110 | Riwayat persisten (Room DB): URL, judul, platform, tipe, kualitas aktual, path, timestamp, ukuran | Must |
+| FR-110 | Riwayat persisten (Room DB) untuk unduhan berhasil maupun gagal: URL sumber asli, status, judul, platform, tipe, kualitas aktual, path nullable, timestamp, ukuran, dan error nullable | Must |
 | FR-111 | Notifikasi progres + notifikasi selesai/gagal (deep link ke detail job) | Must |
-| FR-112 | Share/Play/Open-with dari riwayat | Should |
+| FR-112 | Aksi riwayat: **Copy Link** tersedia untuk entri berhasil dan gagal dengan menyalin URL sumber asli; Share/Play/Open-with tersedia bila file hasil ada | Should |
 | FR-113 | Bersihkan file parsial setelah gagal/batal (setara `safe_remove` di bot) | Must |
 | FR-114 | Batas ukuran file (default 2 GB, konfigurabel) dengan pesan `📏 File terlalu besar.` | Must |
 | FR-115 | Pemetaan error ramah yang **identik teksnya** dengan `app/services/errors.py` (🔒, 🔍, ⚠️, 📏, ⏱️, ❌) | Should |

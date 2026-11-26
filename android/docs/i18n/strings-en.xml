@@ -50,6 +50,8 @@ nama platform (Instagram/Facebook/YouTube) TIDAK diterjemahkan.
     <!-- History -->
     <string name="history_empty">No downloads yet</string>
     <string name="history_play">Play</string>
+    <string name="history_copy_link">Copy link</string>
+    <string name="history_link_copied">Link copied</string>
     <string name="history_share">Share</string>
     <string name="history_delete">Delete</string>
     <string name="history_delete_confirm">Delete this file?</string>

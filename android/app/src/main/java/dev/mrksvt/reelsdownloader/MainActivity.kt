@@ -132,6 +132,7 @@ private fun AppScaffold(
 
             is HistoryEvent.RemovedAll -> context.getString(R.string.history_removed_all, event.count)
             HistoryEvent.Retried -> context.getString(R.string.history_retried)
+            HistoryEvent.LinkCopied -> context.getString(R.string.history_link_copied)
             is HistoryEvent.BulkRemoved ->
                 if (event.files > 0) {
                     context.getString(

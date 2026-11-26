@@ -49,6 +49,8 @@ Nama platform (Instagram/Facebook/YouTube) dan emoji tidak diterjemahkan.
     <!-- Riwayat -->
     <string name="history_empty">Belum ada unduhan</string>
     <string name="history_play">Putar</string>
+    <string name="history_copy_link">Salin tautan</string>
+    <string name="history_link_copied">Tautan disalin</string>
     <string name="history_share">Bagikan</string>
     <string name="history_delete">Hapus</string>
     <string name="history_delete_confirm">Hapus file ini?</string>

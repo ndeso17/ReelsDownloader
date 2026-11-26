@@ -47,6 +47,7 @@ sealed interface HistoryEvent {
     data class RemovedFailedEntries(val count: Int) : HistoryEvent
     data class RemovedAll(val count: Int) : HistoryEvent
     data object Retried : HistoryEvent
+    data object LinkCopied : HistoryEvent
 
     /** Hapus massal selesai; [count] entri, [files] berkas ikut terhapus. */
     data class BulkRemoved(val count: Int, val files: Int) : HistoryEvent
@@ -254,6 +255,13 @@ class HistoryViewModel(application: Application) : AndroidViewModel(application)
             _state.value = _state.value.copy(selected = null)
             runCatching { repository.retry(job) }
             _events.send(HistoryEvent.Retried)
+        }
+    }
+
+    fun linkCopied() {
+        _state.value = _state.value.copy(selected = null)
+        viewModelScope.launch {
+            _events.send(HistoryEvent.LinkCopied)
         }
     }
 }
